@@ -7,3 +7,4 @@ validators
 werkzeug
 stripe
 twilio
+gunicorn==23.0.0
