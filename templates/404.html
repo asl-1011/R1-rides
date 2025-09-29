@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>404 Not Found</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet">
+  <style>
+    body{
+      background-color: #1C2127;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+    .message{
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      color: white;
+      font-weight: 500;
+      margin-top: 20px;
+    }
+    .message2{
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: #ccc;
+      font-weight: 300;
+      margin-top: 10px;
+      text-align: center;
+      max-width: 350px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #1C2127;
+      background: #FF6B6B;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #FF4444;
+      color: #fff;
+    }
+    .neon{
+      text-align: center;
+      width: 300px;
+      margin-top: 10px;
+      font-family: 'Varela Round', sans-serif;
+      font-size: 90px;
+      color: #FF6B6B;
+      letter-spacing: 3px;
+      text-shadow: 0 0 5px #FF8E8E;
+      animation: flux 2s linear infinite;
+    }
+    .door-frame {
+      height: 250px;
+      width: 180px;
+      border-radius: 10px;
+      background-color: #8594A5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-top: 20px;
+    }
+    .door{
+      height: 220px;
+      width: 140px;
+      border-radius: 5px;
+      background-color: #A0AEC0;
+      position: relative;
+      overflow: hidden;
+    }
+    .crack {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: #1C2127;
+      animation: crack 2s infinite alternate;
+    }
+    .handle {
+      height: 8px;
+      width: 30px;
+      border-radius: 4px;
+      background-color: #EBF3FC;
+      position: absolute;
+      top: 100px;
+      left: 20px;
+    }
+    @keyframes flux {
+      0%,100% {
+        text-shadow: 0 0 5px #FFAAAA, 0 0 15px #FF6B6B, 0 0 30px #FF6B6B;
+        color: #FFDCDC;
+      }
+      50% {
+        text-shadow: 0 0 3px #FF4444, 0 0 10px #FF4444, 0 0 20px #FF4444;
+        color: #FF8E8E;
+      }
+    }
+    @keyframes crack {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(3deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="neon">404</div>
+  <div class="door-frame">
+    <div class="door">
+      <div class="handle"></div>
+      <div class="crack"></div>
+    </div>  
+  </div>
+  <div class="message">Page Not Found</div>
+  <div class="message2">The page you are looking for doesn’t exist or has been moved.</div>
+  <a href="{{ url_for('login_page') }}"class="btn">Go Home</a>
+</body>
+</html>

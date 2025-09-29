@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>403 Forbidden</title>
+  <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet">
+  <style>
+    body{
+      background-color: #1C2127;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+    .message{
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      color: white;
+      font-weight: 500;
+      margin-top: 20px;
+    }
+    .message2{
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      color: #ccc;
+      font-weight: 300;
+      margin-top: 10px;
+      text-align: center;
+      max-width: 360px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #1C2127;
+      background: #5BE0B3;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #33c493;
+      color: #fff;
+    }
+    .neon{
+      text-align: center;
+      width: 300px;
+      margin-top: 10px;
+      font-family: 'Varela Round', sans-serif;
+      font-size: 90px;
+      color: #5BE0B3;
+      letter-spacing: 3px;
+      text-shadow: 0 0 5px #6EECC1;
+      animation: flux 2s linear infinite;
+    }
+    .door-frame {
+      height: 250px;
+      width: 180px;
+      border-radius: 10px;
+      background-color: #8594A5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-top: 20px;
+    }
+    .door{
+      height: 220px;
+      width: 140px;
+      border-radius: 5px;
+      background-color: #A0AEC0;
+      position: relative;
+      overflow: hidden;
+    }
+    .window{
+      height: 40px;
+      width: 100px;
+      background-color: #1C2127;
+      border-radius: 3px;
+      margin: 60px auto;
+      position: relative;
+    }
+    .eye{
+      top: 15px;
+      left: 20px;
+      height: 5px;
+      width: 15px;
+      border-radius: 50%;
+      background-color: white;
+      animation: eye 7s ease-in-out infinite;
+      position: absolute;
+    }
+    .eye2{
+      left: 55px;
+    }
+    .leaf{
+      height: 40px;
+      width: 100px;
+      background-color: #8594A5;
+      border-radius: 3px;
+      margin: 60px auto;
+      animation: leaf 7s infinite;
+      transform-origin: right;
+    }
+    .handle {
+      height: 8px;
+      width: 30px;
+      border-radius: 4px;
+      background-color: #EBF3FC;
+      position: absolute;
+      top: 100px;
+      left: 20px;
+    }
+    @keyframes leaf {
+      0% { transform: scaleX(1); }
+      5% { transform: scaleX(0.2); }
+      70% { transform: scaleX(0.2); }
+      75% { transform: scaleX(1); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes eye {
+      0% { opacity: 0; transform: translateX(0); }
+      5% { opacity: 0; }
+      15% { opacity: 1; transform: translateX(0); }
+      20% { transform: translateX(15px); }
+      35% { transform: translateX(15px); }
+      40% { transform: translateX(-15px); }
+      60% { transform: translateX(-15px); }
+      65% { transform: translateX(0); }
+    }
+    @keyframes flux {
+      0%,100% {
+        text-shadow: 0 0 5px #00FFC6, 0 0 15px #00FFC6, 0 0 50px #00FFC6;
+        color: #4BFFEF;
+      }
+      50% {
+        text-shadow: 0 0 3px #00B58D, 0 0 10px #00B58D, 0 0 30px #00B58D;
+        color: #63D3AE;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="neon">403</div>
+  <div class="door-frame">
+    <div class="door">
+      <div class="handle"></div>
+      <div class="window">
+        <div class="eye"></div>
+        <div class="eye eye2"></div>
+        <div class="leaf"></div>
+      </div>
+    </div>  
+  </div>
+  <div class="message">You are not authorized.</div>
+  <div class="message2">You tried to access a page you do not have authorization for.</div>
+  <a href="{{ url_for('login_page') }}"class="btn">Go Home</a>
+</body>
+</html>

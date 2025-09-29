@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #1C1C1C, #2E2E2E);
+      --box-bg: rgba(255, 255, 255, 0.1);
+      --text-color: #fff;
+      --input-bg: rgba(255, 255, 255, 0.15);
+      --placeholder-color: #ddd;
+      --button-bg: linear-gradient(135deg, #007bff, #0056b3);
+      --button-bg-hover: linear-gradient(135deg, #0056b3, #003f88);
+      --error-color: #ff6b6b;
+    }
+
+    body.light {
+      --bg-gradient: linear-gradient(135deg, #f0f0f0, #ffffff);
+      --box-bg: rgba(0, 0, 0, 0.05);
+      --text-color: #222;
+      --input-bg: rgba(0, 0, 0, 0.05);
+      --placeholder-color: #666;
+      --button-bg: linear-gradient(135deg, #007bff, #0056b3);
+      --button-bg-hover: linear-gradient(135deg, #0056b3, #003f88);
+      --error-color: #d9534f;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.4s ease;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px;
+      background: rgba(0,0,0,0.3);
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-color);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      margin-bottom: 40px;
+    }
+
+    .login-box {
+      background: var(--box-bg);
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      width: 350px;
+      text-align: center;
+      color: var(--text-color);
+      animation: fadeIn 1s ease-in-out;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: 28px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      background: var(--input-bg);
+      color: var(--text-color);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    input::placeholder {
+      color: var(--placeholder-color);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: var(--button-bg);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: var(--button-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .error {
+      color: var(--error-color);
+      margin-top: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .theme-toggle {
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: underline;
+      color: var(--text-color);
+      transition: color 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>Admin Portal</header>
+
+  <div class="login-box">
+    <h2>Login</h2>
+    <form method="post" action="/login">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="text" name="username" placeholder="Username" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <p class="error" id="error-message">Invalid credentials</p>
+    <p class="theme-toggle" onclick="toggleTheme()">Switch Theme</p>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light") {
+        document.body.classList.add("light");
+      }
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+      localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+    }
+  </script>
+</body>
+</html>

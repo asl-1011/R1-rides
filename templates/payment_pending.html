@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Pending</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; max-width: 400px; }
+        h1 { color: #FFA500; }
+        p { font-size: 16px; margin: 20px 0; }
+        a.button { display: inline-block; padding: 12px 24px; font-size: 16px; color: #fff; background-color: #FFA500; border-radius: 8px; text-decoration: none; }
+        a.button:hover { background-color: #e59400; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏳ Payment Pending</h1>
+        <p>Your payment is not yet confirmed. Please complete the payment using the link sent via WhatsApp.</p>
+        <p>Booking ID: <strong>{{ booking_id }}</strong></p>
+        <a class="button" href="/">Back to Home</a>
+    </div>
+</body>
+</html>
